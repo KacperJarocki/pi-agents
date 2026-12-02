@@ -10,7 +10,7 @@ COPY src ./src
 RUN cargo build --release --locked --features live,kafka \
  && strip target/release/pi-agents-sensor
 
-FROM docker.io/library/debian:bookworm-20261104-slim
+FROM docker.io/library/debian:bookworm-20261123-slim
 RUN apt-get update \
  && apt-get install -y --no-install-recommends libpcap0.8 zlib1g \
  && rm -rf /var/lib/apt/lists/*
